@@ -26,7 +26,11 @@ class HitCounters {
 	 * @param Title $title
 	 * @return int|null The view count for the page
 	 */
-	public static function getCount( Title $title ): ?int {
+	public static function getCount( ?Title $title ): ?int {
+		if ( !$title ) {
+			return null;
+		}
+
 		if ( $title->isSpecialPage() ) {
 			return null;
 		}

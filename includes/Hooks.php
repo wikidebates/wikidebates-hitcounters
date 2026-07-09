@@ -175,7 +175,7 @@ class Hooks {
 	 *	 and value should be an HTML string.
 	 */
 	public static function onSkinAddFooterLinks(
-		Skin $skin,
+		$skin,
 		string $key,
 		array &$footerItems
 	) {
@@ -184,7 +184,12 @@ class Hooks {
 
 			if ( !$conf->get( "DisableCounters" ) ) {
 
-				$viewcount = HitCounters::getCount( $skin->getTitle() );
+				$title = method_exists( $skin, 'getTitle' ) ? $skin->getTitle() : null;
+				if ( !$title ) {
+					return;
+				}
+
+				$viewcount = HitCounters::getCount( $title );
 
 				if ( $viewcount ) {
 					wfDebugLog(
